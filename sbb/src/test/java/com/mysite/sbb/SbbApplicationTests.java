@@ -17,6 +17,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cglib.core.Local;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.mysite.sbb.answer.Answer;
+import com.mysite.sbb.question.Question;
+import com.mysite.sbb.question.QuestionRepository;
+
 @SpringBootTest
 class SbbApplicationTests {
 
