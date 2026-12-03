@@ -1,7 +1,5 @@
 package com.mysite.sbb.question;
 
-import java.util.List;
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -14,9 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import lombok.RequiredArgsConstructor;
 import jakarta.validation.Valid;
 import com.mysite.sbb.answer.AnswerForm;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.data.domain.Page;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @RequestMapping("/question")
 @RequiredArgsConstructor
