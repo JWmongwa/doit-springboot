@@ -26,11 +26,12 @@ public class AnswerController {
             @Valid AnswerForm answerForm, BindingResult bindingResult) {
         Question question = this.questionService.getQuestion(id);
         if (bindingResult.hasErrors()) {
+            System.out.println(1);
             model.addAttribute("question", question);
             return "question_detail";
         }
         this.answerService.create(question, answerForm.getContent());
-        return String.format("redirect:/question/details/%s", id);
+        return String.format("redirect:/question/detail/%s", id);
     }
 
 }
