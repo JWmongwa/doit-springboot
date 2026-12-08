@@ -4,6 +4,7 @@ import java.security.Principal;
 
 import com.mysite.sbb.user.SiteUser;
 import com.mysite.sbb.user.UserService;
+import com.mysite.sbb.CommonUtil;
 import com.mysite.sbb.answer.AnswerForm;
 
 import org.springframework.http.HttpStatus;
@@ -29,6 +30,7 @@ public class QuestionController {
 
     private final QuestionService questionService;
     private final UserService userService;
+    private final CommonUtil commonUtil;
 
     @GetMapping("/list")
     public String list(Model model, @RequestParam(value = "page", defaultValue = "0") int page) {
@@ -41,6 +43,7 @@ public class QuestionController {
     public String detail(Model model, @PathVariable("id") Integer id, AnswerForm answerForm) {
         Question question = this.questionService.getQuestion(id);
         model.addAttribute("question", question);
+        model.addAttribute("commonUtil", commonUtil);
         return "question_detail";
 
     }
