@@ -6,6 +6,8 @@ import com.mysite.sbb.user.SiteUser;
 import com.mysite.sbb.user.UserService;
 import com.mysite.sbb.CommonUtil;
 import com.mysite.sbb.answer.AnswerForm;
+import com.mysite.sbb.answer.Answer;
+import com.mysite.sbb.answer.AnswerService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -30,6 +32,7 @@ public class QuestionController {
 
     private final QuestionService questionService;
     private final UserService userService;
+    private final AnswerService answerService;
     private final CommonUtil commonUtil;
 
     @GetMapping("/list")
@@ -42,10 +45,13 @@ public class QuestionController {
     }
 
     @GetMapping("/detail/{id}")
-    public String detail(Model model, @PathVariable("id") Integer id, AnswerForm answerForm) {
+    public String detail(Model model, @PathVariable("id") Integer id, AnswerForm answerForm,
+            @RequestParam(value = "page", defaultValue = "0") int page) {
         Question question = this.questionService.getQuestion(id);
+        Page<Answer> paging = this.answerService.getList(question, page);
         model.addAttribute("question", question);
         model.addAttribute("commonUtil", commonUtil);
+        model.addAttribute("paging", paging);
         return "question_detail";
 
     }

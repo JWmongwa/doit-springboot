@@ -19,7 +19,6 @@ import lombok.RequiredArgsConstructor;
 import java.security.Principal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @RequestMapping("/answer")
 @RequiredArgsConstructor
@@ -35,7 +34,6 @@ public class AnswerController {
         Question question = this.questionService.getQuestion(id);
         SiteUser siteUser = this.userService.getUser(principal.getName());
         if (bindingResult.hasErrors()) {
-            System.out.println(1);
             model.addAttribute("question", question);
             return "question_detail";
         }
