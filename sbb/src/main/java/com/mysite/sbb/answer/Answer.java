@@ -2,16 +2,20 @@ package com.mysite.sbb.answer;
 
 import java.time.LocalDateTime;
 import java.util.Set;
+import java.util.List;
 
 import com.mysite.sbb.question.Question;
 import com.mysite.sbb.user.SiteUser;
+import com.mysite.sbb.comment.Comment;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.ManyToMany;
 
 import lombok.Getter;
@@ -35,6 +39,9 @@ public class Answer {
 
     @ManyToOne
     private SiteUser author;
+
+    @OneToMany(mappedBy = "answer", cascade = CascadeType.REMOVE)
+    private List<Comment> commentList;
 
     private LocalDateTime modifyDate;
 
