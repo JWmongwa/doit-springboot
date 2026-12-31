@@ -2,10 +2,8 @@ package com.mysite.sbb.comment;
 
 import com.mysite.sbb.answer.Answer;
 import com.mysite.sbb.user.SiteUser;
-import com.mysite.sbb.DataNotFoundException;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
